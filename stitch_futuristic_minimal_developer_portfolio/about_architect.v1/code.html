@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=JetBrains+Mono:wght@400..700&amp;family=Geist:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .blueprint-line {
+            background-image: linear-gradient(to right, rgba(26, 26, 46, 0.05) 1px, transparent 1px);
+            background-size: 40px 100%;
+        }
+        .hero-glow {
+            background: radial-gradient(circle at 50% 50%, rgba(96, 180, 255, 0.08) 0%, transparent 70%);
+        }
+        body {
+            background-color: #f9f9ff;
+            cursor: crosshair;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#004a78",
+                    "primary-container": "#60b4ff",
+                    "surface-container-low": "#f0f3ff",
+                    "primary-fixed": "#cfe5ff",
+                    "on-secondary-container": "#63627a",
+                    "surface-container-highest": "#dce2f3",
+                    "on-tertiary-container": "#404244",
+                    "secondary-container": "#e2e0fc",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed": "#1a1c1d",
+                    "tertiary-fixed-dim": "#c6c6c8",
+                    "tertiary-fixed": "#e2e2e4",
+                    "surface-dim": "#d3daea",
+                    "on-background": "#151c27",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#45455b",
+                    "secondary-fixed": "#e2e0fc",
+                    "on-primary-fixed": "#001d34",
+                    "inverse-on-surface": "#ebf1ff",
+                    "outline": "#707882",
+                    "on-surface-variant": "#404751",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-container": "#adaeb0",
+                    "on-secondary": "#ffffff",
+                    "surface-tint": "#00629e",
+                    "secondary": "#5d5c74",
+                    "outline-variant": "#c0c7d2",
+                    "error-container": "#ffdad6",
+                    "surface": "#f9f9ff",
+                    "surface-container": "#e7eefe",
+                    "tertiary": "#5d5e60",
+                    "primary-fixed-dim": "#99cbff",
+                    "surface-variant": "#dce2f3",
+                    "on-tertiary-fixed-variant": "#454749",
+                    "on-primary-container": "#004570",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#99cbff",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#c6c4df",
+                    "surface-bright": "#f9f9ff",
+                    "inverse-surface": "#2a313d",
+                    "primary": "#00629e",
+                    "on-error-container": "#93000a",
+                    "on-surface": "#151c27",
+                    "on-secondary-fixed": "#1a1a2e",
+                    "background": "#f9f9ff",
+                    "surface-container-high": "#e2e8f8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-mobile": "20px",
+                    "unit": "8px",
+                    "section-gap": "160px",
+                    "container-max": "1280px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "body-md": ["Geist"],
+                    "label-mono": ["JetBrains Mono"],
+                    "display-lg-mobile": ["Space Grotesk"],
+                    "body-lg": ["Geist"],
+                    "headline-md": ["Space Grotesk"],
+                    "display-lg": ["Space Grotesk"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-mono": ["13px", {"lineHeight": "1.0", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "1.2", "letterSpacing": "0.08em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                    "headline-md": ["32px", {"lineHeight": "1.3", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "0.1em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="font-body-md text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation Shell -->
+<nav class="fixed top-0 left-0 right-0 h-16 bg-white/60 dark:bg-black/60 backdrop-blur-xl border-b border-on-surface/10 shadow-[0_8px_32px_0_rgba(96,180,255,0.1)] z-50 transition-all duration-300">
+<div class="flex justify-between items-center px-gutter max-w-container-max mx-auto w-full h-full">
+<div class="font-headline-md text-headline-md tracking-tighter text-on-surface dark:text-surface-bright">
+                ARCHITECT.V1
+            </div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-label-mono text-label-mono tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">HOME</a>
+<a class="font-label-mono text-label-mono tracking-widest text-primary border-b border-primary pb-1" href="#">ABOUT</a>
+<a class="font-label-mono text-label-mono tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">CONTACT</a>
+<a class="font-label-mono text-label-mono tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">WORKS</a>
+</div>
+<button class="md:hidden text-on-surface material-symbols-outlined">menu</button>
+</div>
+</nav>
+<main class="relative pt-32 pb-section-gap overflow-hidden">
+<!-- Background Decorations -->
+<div class="absolute inset-0 blueprint-line pointer-events-none opacity-50"></div>
+<div class="absolute top-0 right-0 w-[800px] h-[800px] hero-glow pointer-events-none"></div>
+<div class="container-max mx-auto px-gutter relative z-10">
+<!-- Hero Header Section -->
+<section class="grid grid-cols-12 gap-gutter mb-section-gap">
+<div class="col-span-12 md:col-start-3 md:col-span-8">
+<div class="inline-block py-1 px-3 bg-primary-container/10 border border-primary/20 mb-6">
+<span class="font-label-mono text-label-mono text-primary uppercase">Identity Matrix</span>
+</div>
+<h1 class="font-display-lg text-display-lg md:text-display-lg mb-8 leading-[0.9] tracking-tighter">
+                        Architecting <span class="text-primary">Digital</span> Ecosystems.
+                    </h1>
+</div>
+</section>
+<!-- Bio & Avatar Section -->
+<section class="grid grid-cols-12 gap-gutter items-start mb-section-gap">
+<div class="col-span-12 md:col-start-3 md:col-span-3 mb-12 md:mb-0">
+<!-- Monogram Block Substitute -->
+<div class="aspect-square glass-card border border-on-surface/5 flex items-center justify-center relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
+<div class="z-10 font-display-lg text-display-lg text-primary/20 group-hover:text-primary/40 transition-colors duration-500">AV</div>
+<div class="absolute bottom-4 left-4 font-label-mono text-[10px] text-outline opacity-40 uppercase tracking-widest">System_User_01</div>
+<!-- Decorative SVG Pattern -->
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<svg height="100%" preserveaspectratio="none" viewbox="0 0 100 100" width="100%">
+<path class="text-primary" d="M0 0 L100 100 M100 0 L0 100" fill="none" stroke="currentColor" stroke-width="0.5"></path>
+<circle class="text-primary" cx="50" cy="50" fill="none" r="20" stroke="currentColor" stroke-width="0.5"></circle>
+</svg>
+</div>
+</div>
+</div>
+<div class="col-span-12 md:col-span-5 flex flex-col gap-6">
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        I bridge the gap between technical complexity and intuitive user experiences. My philosophy is rooted in the belief that great software is like great architecture—built on stable foundations, designed for human interaction, and capable of evolving over time.
+                    </p>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                        Based in the intersection of design and engineering, I specialize in building scalable frontend architectures using React, Tailwind CSS, and a meticulous attention to performance metrics.
+                    </p>
+<div class="mt-4">
+<button class="border border-on-surface py-3 px-8 font-label-mono text-label-mono hover:bg-primary-container/10 hover:border-primary transition-all duration-300 flex items-center gap-4 group">
+                            DOWNLOAD_CV.PDF
+                            <span class="material-symbols-outlined text-[18px] group-hover:translate-y-0.5 transition-transform">download</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Tech Stack Section (Bento Grid Style) -->
+<section class="mb-section-gap">
+<div class="grid grid-cols-12 gap-gutter mb-12">
+<div class="col-span-12 md:col-start-3 md:col-span-8 flex items-center gap-4">
+<div class="h-[1px] flex-1 bg-on-surface/10"></div>
+<h2 class="font-label-mono text-label-mono text-outline uppercase tracking-[0.3em]">Core_Stack</h2>
+<div class="h-[1px] w-12 bg-on-surface/10"></div>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-gutter">
+<div class="col-span-12 md:col-start-3 md:col-span-8 grid grid-cols-2 md:grid-cols-4 gap-4">
+<!-- Tech Item -->
+<div class="glass-card border border-on-surface/5 p-6 hover:border-primary/30 transition-colors duration-300">
+<span class="material-symbols-outlined text-primary mb-4" data-icon="code">code</span>
+<div class="font-label-mono text-label-mono mb-1">REACT</div>
+<div class="text-[10px] text-outline uppercase">Framework</div>
+</div>
+<div class="glass-card border border-on-surface/5 p-6 hover:border-primary/30 transition-colors duration-300">
+<span class="material-symbols-outlined text-primary mb-4" data-icon="palette">palette</span>
+<div class="font-label-mono text-label-mono mb-1">TAILWIND</div>
+<div class="text-[10px] text-outline uppercase">Styling</div>
+</div>
+<div class="glass-card border border-on-surface/5 p-6 hover:border-primary/30 transition-colors duration-300">
+<span class="material-symbols-outlined text-primary mb-4" data-icon="terminal">terminal</span>
+<div class="font-label-mono text-label-mono mb-1">NODE.JS</div>
+<div class="text-[10px] text-outline uppercase">Backend</div>
+</div>
+<div class="glass-card border border-on-surface/5 p-6 hover:border-primary/30 transition-colors duration-300">
+<span class="material-symbols-outlined text-primary mb-4" data-icon="database">database</span>
+<div class="font-label-mono text-label-mono mb-1">POSTGRES</div>
+<div class="text-[10px] text-outline uppercase">Database</div>
+</div>
+<div class="glass-card border border-on-surface/5 p-6 hover:border-primary/30 transition-colors duration-300">
+<span class="material-symbols-outlined text-primary mb-4" data-icon="schema">schema</span>
+<div class="font-label-mono text-label-mono mb-1">TYPESCRIPT</div>
+<div class="text-[10px] text-outline uppercase">Language</div>
+</div>
+<div class="glass-card border border-on-surface/5 p-6 hover:border-primary/30 transition-colors duration-300">
+<span class="material-symbols-outlined text-primary mb-4" data-icon="animation">animation</span>
+<div class="font-label-mono text-label-mono mb-1">FRAMER</div>
+<div class="text-[10px] text-outline uppercase">Motion</div>
+</div>
+<div class="glass-card border border-on-surface/5 p-6 hover:border-primary/30 transition-colors duration-300">
+<span class="material-symbols-outlined text-primary mb-4" data-icon="cloud">cloud</span>
+<div class="font-label-mono text-label-mono mb-1">DOCKER</div>
+<div class="text-[10px] text-outline uppercase">DevOps</div>
+</div>
+<div class="glass-card border border-on-surface/5 p-6 hover:border-primary/30 transition-colors duration-300">
+<span class="material-symbols-outlined text-primary mb-4" data-icon="query_stats">query_stats</span>
+<div class="font-label-mono text-label-mono mb-1">GRAPHQL</div>
+<div class="text-[10px] text-outline uppercase">API</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Experience Section -->
+<section class="mb-section-gap">
+<div class="grid grid-cols-12 gap-gutter mb-12">
+<div class="col-span-12 md:col-start-3 md:col-span-8 flex items-center gap-4">
+<div class="h-[1px] w-12 bg-on-surface/10"></div>
+<h2 class="font-label-mono text-label-mono text-outline uppercase tracking-[0.3em]">Career_Timeline</h2>
+<div class="h-[1px] flex-1 bg-on-surface/10"></div>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-gutter">
+<div class="col-span-12 md:col-start-4 md:col-span-6 space-y-12">
+<!-- Timeline Item -->
+<div class="relative pl-12 border-l border-primary/20 pb-4">
+<div class="absolute left-[-5px] top-0 w-[9px] h-[9px] rounded-full bg-primary ring-4 ring-primary-container/20"></div>
+<div class="font-label-mono text-label-mono text-primary mb-2">2022 — PRESENT</div>
+<h3 class="font-headline-md text-headline-md mb-2">Lead Systems Architect</h3>
+<div class="font-label-mono text-[11px] text-outline uppercase mb-4">NeuraLink Dynamics • San Francisco</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                                Directing the evolution of core UI frameworks, resulting in a 40% reduction in bundle size and improved developer velocity across four cross-functional teams.
+                            </p>
+</div>
+<div class="relative pl-12 border-l border-primary/20 pb-4">
+<div class="absolute left-[-5px] top-0 w-[9px] h-[9px] rounded-full bg-outline/30"></div>
+<div class="font-label-mono text-label-mono text-outline mb-2">2020 — 2022</div>
+<h3 class="font-headline-md text-headline-md mb-2">Senior Product Engineer</h3>
+<div class="font-label-mono text-[11px] text-outline uppercase mb-4">Flux Capital • Remote</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                                Redesigned the financial dashboard for high-frequency traders, focusing on real-time data visualization and sub-100ms interaction latency.
+                            </p>
+</div>
+<div class="relative pl-12 border-l border-primary/20">
+<div class="absolute left-[-5px] top-0 w-[9px] h-[9px] rounded-full bg-outline/30"></div>
+<div class="font-label-mono text-label-mono text-outline mb-2">2018 — 2020</div>
+<h3 class="font-headline-md text-headline-md mb-2">Interaction Designer</h3>
+<div class="font-label-mono text-[11px] text-outline uppercase mb-4">Studio 11 • New York</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                                Developed experimental web experiences for premium fashion brands, blending high-end typography with complex SVG animations.
+                            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA / Outro Section -->
+<section class="grid grid-cols-12 gap-gutter py-24 border-t border-on-surface/5">
+<div class="col-span-12 text-center">
+<h2 class="font-headline-md text-headline-md mb-8">Intrigued by the architecture?</h2>
+<div class="flex justify-center gap-8">
+<a class="font-label-mono text-label-mono text-primary flex items-center gap-2 hover:translate-x-2 transition-transform" href="#">
+                            VIEW_PROJECTS <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+<a class="font-label-mono text-label-mono text-on-surface-variant flex items-center gap-2 hover:translate-x-2 transition-transform" href="#">
+                            SEND_SIGNAL <span class="material-symbols-outlined text-[16px]">mail</span>
+</a>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer Shell -->
+<footer class="w-full py-unit border-t border-on-surface/5 bg-transparent">
+<div class="flex flex-col md:flex-row justify-between items-center px-gutter py-8 max-w-container-max mx-auto">
+<div class="font-label-mono text-label-mono font-bold text-secondary dark:text-secondary-fixed-dim mb-4 md:mb-0">
+                ARCHITECT.V1
+            </div>
+<div class="font-label-mono text-label-mono uppercase text-outline text-center md:text-left mb-4 md:mb-0">
+                © 2024 DESIGNED BY ARCHITECT. ALL RIGHTS RESERVED.
+            </div>
+<div class="flex gap-8">
+<a class="font-label-mono text-label-mono uppercase text-outline hover:text-primary transition-colors" href="#">GITHUB</a>
+<a class="font-label-mono text-label-mono uppercase text-outline hover:text-primary transition-colors" href="#">LINKEDIN</a>
+<a class="font-label-mono text-label-mono uppercase text-outline hover:text-primary transition-colors" href="#">SOURCE</a>
+</div>
+</div>
+</footer>
+<script>
+        // Atmospheric effect: Subtle mouse-following glow
+        document.addEventListener('mousemove', (e) => {
+            const glow = document.querySelector('.hero-glow');
+            if (glow) {
+                const x = e.clientX;
+                const y = e.clientY;
+                glow.style.transform = `translate(${x/50}px, ${y/50}px)`;
+            }
+        });
+
+        // Simple scroll reveal
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+            observer.observe(section);
+        });
+    </script>
+</body></html>

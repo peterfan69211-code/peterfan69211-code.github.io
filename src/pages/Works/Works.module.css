@@ -1,0 +1,149 @@
+.page {
+  position: relative;
+  padding: 64px 0 var(--spacing-section-gap);
+  background: var(--color-surface);
+}
+
+.pattern {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-bottom: 96px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(21, 28, 39, 0.05);
+}
+
+@media (min-width: 768px) {
+  .header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.eyebrow {
+  color: var(--color-primary);
+  letter-spacing: 0.2em;
+  margin-bottom: 16px;
+}
+
+.title {
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 24px;
+}
+
+.desc {
+  font-size: 18px;
+  color: var(--color-on-surface-variant);
+  max-width: 512px;
+  line-height: 1.6;
+}
+
+.scrollHint {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .scrollHint {
+    display: block;
+    text-align: center;
+  }
+}
+
+.scrollLabel {
+  color: var(--color-outline);
+  letter-spacing: 0.1em;
+}
+
+.scrollLine {
+  height: 48px;
+  width: 1px;
+  background: rgba(0, 98, 158, 0.3);
+  margin: 16px auto 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-gutter);
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  .featured { grid-column: span 8; }
+  .vertical { grid-column: span 4; }
+  .horizontal { grid-column: span 5; }
+  .split { grid-column: span 7; }
+  .minimal { grid-column: span 4; }
+}
+
+.cta {
+  margin-top: var(--spacing-section-gap);
+  padding-top: 64px;
+  border-top: 1px solid rgba(21, 28, 39, 0.1);
+  text-align: center;
+}
+
+.ctaTitle {
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.ctaButtons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .ctaButtons {
+    flex-direction: row;
+    justify-content: center;
+  }
+}
+
+.ctaPrimary {
+  padding: 16px 32px;
+  background: var(--color-on-surface);
+  color: var(--color-surface);
+  letter-spacing: 0.1em;
+  transition: background 0.3s;
+}
+
+.ctaPrimary:hover {
+  background: var(--color-primary);
+}
+
+.ctaSecondary {
+  padding: 16px 32px;
+  border: 1px solid var(--color-on-surface);
+  background: transparent;
+  color: var(--color-on-surface);
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.ctaSecondary:hover {
+  background: var(--color-on-surface);
+  color: white;
+}

@@ -1,0 +1,20 @@
+.wrapper {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.withCrosshair {
+  cursor: none;
+}
+
+.withCrosshair a,
+.withCrosshair button {
+  cursor: none;
+}
+
+.main {
+  flex: 1;
+  padding-top: var(--nav-height);
+}

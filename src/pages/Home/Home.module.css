@@ -1,0 +1,178 @@
+.page {
+  background-color: var(--color-background);
+  overflow-x: hidden;
+}
+
+.hero {
+  min-height: calc(100vh - var(--nav-height));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 var(--spacing-gutter);
+  position: relative;
+  overflow: hidden;
+}
+
+.prismWrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.bgDecor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.blob1,
+.blob2 {
+  position: absolute;
+  width: 384px;
+  height: 384px;
+  border-radius: 50%;
+  filter: blur(120px);
+  transition: transform 0.3s ease-out;
+}
+
+.blob1 {
+  top: 25%;
+  left: 25%;
+  background: rgba(0, 98, 158, 0.05);
+}
+
+.blob2 {
+  bottom: 25%;
+  right: 25%;
+  background: rgba(226, 224, 252, 0.1);
+}
+
+.ruleV,
+.ruleH {
+  position: absolute;
+  background: rgba(21, 28, 39, 0.05);
+  display: none;
+}
+
+.ruleV {
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  transform: translateX(-50%);
+}
+
+.ruleH {
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  transform: translateY(-50%);
+}
+
+.heroContent {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.eyebrow {
+  color: var(--color-primary);
+  opacity: 0.7;
+  letter-spacing: 0.4em;
+  margin-bottom: 16px;
+}
+
+.headline {
+  font-size: clamp(40px, 8vw, 72px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.1em;
+  display: flex;
+  flex-direction: column;
+}
+
+.ctaWrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.cta {
+  position: relative;
+  display: inline-flex;
+  padding: 16px 40px;
+  border: 1px solid #1a1a2e;
+  border-radius: 9999px;
+  overflow: hidden;
+  transition: box-shadow 0.5s;
+}
+
+.cta:hover {
+  box-shadow: 0 0 32px 0 rgba(96, 180, 255, 0.2);
+}
+
+.ctaFill {
+  position: absolute;
+  inset: 0;
+  background: #60b4ff;
+  transform: translateY(100%);
+  transition: transform 0.3s ease-out;
+}
+
+.cta:hover .ctaFill {
+  transform: translateY(0);
+}
+
+.ctaText {
+  position: relative;
+  z-index: 1;
+  color: #1a1a2e;
+  letter-spacing: 0.1em;
+}
+
+.scrollHint {
+  position: absolute;
+  bottom: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  opacity: 0.3;
+}
+
+.scrollLabel {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+}
+
+.scrollLine {
+  width: 1px;
+  height: 48px;
+  background: var(--color-on-surface);
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(21, 28, 39, 0.1);
+  margin: var(--spacing-unit) 0;
+}
+
+@media (min-width: 768px) {
+  .ruleV,
+  .ruleH {
+    display: block;
+  }
+}

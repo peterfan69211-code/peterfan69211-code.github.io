@@ -1,0 +1,204 @@
+.page {
+  min-height: calc(100vh - var(--nav-height));
+  background: var(--color-surface);
+  background-image: radial-gradient(circle at 2px 2px, rgba(0, 98, 158, 0.03) 1px, transparent 0);
+  background-size: 40px 40px;
+}
+
+.main {
+  min-height: calc(100vh - var(--nav-height));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 96px var(--spacing-gutter);
+}
+
+.card {
+  width: 100%;
+  max-width: 640px;
+  padding: 48px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: box-shadow 0.5s;
+}
+
+.card:hover {
+  box-shadow: 0 0 32px 0 rgba(96, 180, 255, 0.15);
+}
+
+.avatarWrap {
+  position: relative;
+  width: 128px;
+  height: 128px;
+  margin-bottom: 48px;
+}
+
+.avatarRing {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 98, 158, 0.2);
+  transform: scale(1.1);
+  transition: transform 0.7s;
+}
+
+.avatarWrap:hover .avatarRing {
+  transform: scale(1.25);
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface-container-low);
+  border: 1px solid rgba(0, 98, 158, 0.1);
+  position: relative;
+}
+
+.avatarLetter {
+  position: relative;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: -0.02em;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  font-size: 18px;
+  color: var(--color-on-surface-variant);
+  max-width: 400px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.list {
+  width: 100%;
+  max-width: 384px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.item,
+.itemLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border: 1px solid rgba(21, 28, 39, 0.05);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  transition: all 0.3s;
+}
+
+.item:hover,
+.itemLink:hover {
+  border-color: rgba(0, 98, 158, 0.2);
+}
+
+.itemLink {
+  color: inherit;
+}
+
+.itemContent {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.itemIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(0, 98, 158, 0.05);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s;
+}
+
+.item:hover .itemIcon {
+  background: rgba(0, 98, 158, 0.1);
+}
+
+.itemPlatform {
+  font-size: 10px;
+  color: var(--color-outline);
+  letter-spacing: 0.1em;
+  margin-bottom: 2px;
+}
+
+.itemValue {
+  font-weight: 500;
+}
+
+.actionBtn {
+  opacity: 0;
+  padding: 8px;
+  border: none;
+  background: transparent;
+  color: var(--color-primary);
+  cursor: pointer;
+  transition: opacity 0.3s, transform 0.2s;
+}
+
+.item:hover .actionBtn {
+  opacity: 1;
+}
+
+.actionBtn:hover {
+  transform: scale(1.1);
+}
+
+.itemLink .material-symbols-outlined {
+  color: var(--color-outline);
+  transition: color 0.3s;
+}
+
+.itemLink:hover .material-symbols-outlined {
+  color: var(--color-primary);
+}
+
+.messageBtn {
+  margin-top: 64px;
+  width: 100%;
+  max-width: 384px;
+  padding: 16px 32px;
+  border: 1px solid var(--color-on-surface);
+  background: transparent;
+  cursor: pointer;
+  letter-spacing: 0.1em;
+  transition: all 0.5s;
+}
+
+.messageBtn:hover {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 32px 24px;
+  }
+}

@@ -1,0 +1,320 @@
+.page {
+  position: relative;
+  overflow: hidden;
+  padding: 64px 0 var(--spacing-section-gap);
+  background: var(--color-surface);
+}
+
+.blueprint {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.glow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 800px;
+  height: 800px;
+  pointer-events: none;
+  transition: transform 0.2s ease-out;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+.headerSection {
+  max-width: 66%;
+  margin: 0 auto  var(--spacing-section-gap);
+  padding-top: 32px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 24px;
+  background: rgba(96, 180, 255, 0.1);
+  border: 1px solid rgba(0, 98, 158, 0.2);
+}
+
+.badgeText {
+  color: var(--color-primary);
+}
+
+.title {
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+
+.titleAccent {
+  color: var(--color-primary);
+}
+
+.bioSection {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  max-width: 900px;
+  margin: 0 auto var(--spacing-section-gap);
+}
+
+.monogram {
+  aspect-ratio: 1;
+  max-width: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.monogramGradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom right, rgba(0, 98, 158, 0.05), transparent);
+}
+
+.monogramText {
+  font-size: 72px;
+  color: rgba(0, 98, 158, 0.2);
+  z-index: 1;
+  transition: color 0.5s;
+}
+
+.monogram:hover .monogramText {
+  color: rgba(0, 98, 158, 0.4);
+}
+
+.monogramLabel {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  font-size: 10px;
+  color: var(--color-outline);
+  opacity: 0.4;
+  letter-spacing: 0.15em;
+}
+
+.monogramSvg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.1;
+  color: var(--color-primary);
+  pointer-events: none;
+}
+
+.bioText {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--color-on-surface-variant);
+}
+
+.cvBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  align-self: flex-start;
+  margin-top: 16px;
+  padding: 12px 32px;
+  border: 1px solid var(--color-on-surface);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.cvBtn:hover {
+  background: rgba(96, 180, 255, 0.1);
+  border-color: var(--color-primary);
+}
+
+.stackSection,
+.timelineSection {
+  margin-bottom: var(--spacing-section-gap);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 66%;
+  margin: 0 auto 48px;
+}
+
+.sectionLine {
+  flex: 1;
+  height: 1px;
+  background: rgba(21, 28, 39, 0.1);
+}
+
+.sectionLineShort {
+  width: 48px;
+  height: 1px;
+  background: rgba(21, 28, 39, 0.1);
+}
+
+.sectionTitle {
+  color: var(--color-outline);
+  letter-spacing: 0.3em;
+  white-space: nowrap;
+}
+
+.techGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  max-width: 66%;
+  margin: 0 auto;
+}
+
+.techCard {
+  padding: 24px;
+  transition: border-color 0.3s;
+}
+
+.techCard:hover {
+  border-color: rgba(0, 98, 158, 0.3);
+}
+
+.techIcon {
+  color: var(--color-primary);
+  margin-bottom: 16px;
+  display: block;
+}
+
+.techName {
+  margin-bottom: 4px;
+}
+
+.techCategory {
+  font-size: 10px;
+  color: var(--color-outline);
+  text-transform: uppercase;
+}
+
+.timeline {
+  max-width: 50%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.timelineItem {
+  position: relative;
+  padding-left: 48px;
+  border-left: 1px solid rgba(0, 98, 158, 0.2);
+}
+
+.timelineDot {
+  position: absolute;
+  left: -5px;
+  top: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(112, 120, 130, 0.3);
+}
+
+.timelineDotActive {
+  background: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(96, 180, 255, 0.2);
+}
+
+.timelinePeriod {
+  color: var(--color-outline);
+  margin-bottom: 8px;
+}
+
+.periodActive {
+  color: var(--color-primary);
+}
+
+.timelineTitle {
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.timelineCompany {
+  font-size: 11px;
+  color: var(--color-outline);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.timelineDesc {
+  color: var(--color-on-surface-variant);
+}
+
+.outro {
+  text-align: center;
+  padding: 96px 0;
+  border-top: 1px solid rgba(21, 28, 39, 0.05);
+}
+
+.outroTitle {
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 32px;
+}
+
+.outroLinks {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.outroLink {
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.3s;
+}
+
+.outroLink:hover {
+  transform: translateX(8px);
+}
+
+.outroLinkMuted {
+  color: var(--color-on-surface-variant);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.3s;
+}
+
+.outroLinkMuted:hover {
+  transform: translateX(8px);
+}
+
+@media (min-width: 768px) {
+  .bioSection {
+    grid-template-columns: 280px 1fr;
+    max-width: 900px;
+    align-items: start;
+  }
+
+  .techGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .headerSection,
+  .techGrid,
+  .sectionHeader,
+  .timeline {
+    max-width: 100%;
+  }
+}

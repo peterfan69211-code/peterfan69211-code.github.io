@@ -1,0 +1,219 @@
+.card {
+  height: 100%;
+  padding: var(--spacing-unit);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover {
+  box-shadow: 0 8px 32px 0 rgba(96, 180, 255, 0.15);
+  border-color: var(--color-primary-container);
+  transform: translateY(-4px);
+}
+
+.cardSplit {
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .cardSplit {
+    flex-direction: row;
+  }
+}
+
+.thumb {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(21, 28, 39, 0.05);
+}
+
+.thumbSplit {
+  aspect-ratio: 1;
+  margin-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  .thumbSplit {
+    width: 50%;
+    aspect-ratio: auto;
+    min-height: 240px;
+  }
+}
+
+.thumbMinimal {
+  aspect-ratio: 16 / 9;
+}
+
+.thumbSurface {
+  background: var(--color-surface-container-highest);
+}
+
+.thumbSecondary {
+  background: var(--color-secondary-container);
+}
+
+.featuredDecor {
+  position: absolute;
+  inset: 0;
+  opacity: 0.2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pulseRing {
+  width: 256px;
+  height: 256px;
+  border: 1px solid var(--color-primary);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+.rotateSquare {
+  position: absolute;
+  width: 192px;
+  height: 192px;
+  border: 1px solid var(--color-primary);
+  transform: rotate(45deg);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.lineDecor {
+  position: absolute;
+  inset: 0;
+  opacity: 0.1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+
+.line {
+  height: 1px;
+  width: 100%;
+  background: var(--color-primary);
+}
+
+.line75 { width: 75%; }
+.line50 { width: 50%; }
+
+.gridDecor {
+  position: absolute;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  opacity: 0.2;
+}
+
+.gridCellFilled {
+  width: 32px;
+  height: 32px;
+  background: var(--color-primary);
+}
+
+.gridCellOutline {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-primary);
+}
+
+.icon {
+  color: var(--color-primary);
+  font-size: 48px;
+  opacity: 0.4;
+  position: relative;
+  z-index: 1;
+}
+
+.thumbMinimal .icon {
+  font-size: 36px;
+  opacity: 0.2;
+}
+
+.body {
+  padding: 0 var(--spacing-gutter) var(--spacing-gutter);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.bodySplit {
+  justify-content: center;
+  padding: var(--spacing-gutter);
+}
+
+@media (min-width: 768px) {
+  .bodySplit {
+    width: 50%;
+  }
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tag {
+  font-size: 10px;
+  padding: 4px 8px;
+  background: var(--color-surface-container-low);
+  color: var(--color-primary);
+  border: 1px solid rgba(0, 98, 158, 0.1);
+  letter-spacing: 0.02em;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.titleSm {
+  font-size: 24px;
+}
+
+.desc {
+  color: var(--color-on-surface-variant);
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 12px 24px;
+  border: 1px solid var(--color-on-surface);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.card:hover .btn {
+  border-color: var(--color-primary);
+  background: rgba(96, 180, 255, 0.1);
+}
+
+.link {
+  color: var(--color-primary);
+  letter-spacing: 0.1em;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
